@@ -6,7 +6,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "reviewing-reports-with-five-lenses"
 SKILL_MD = SKILL / "SKILL.md"
 EXAMPLE = SKILL / "references" / "example-review.md"
+EXAMPLE_ZH = SKILL / "references" / "example-review.zh-CN.md"
 AGENT_YAML = SKILL / "agents" / "openai.yaml"
+HERO = ROOT / "assets" / "decision-gauntlet-hero.png"
+README = ROOT / "README.md"
 
 
 def require(condition: bool, message: str, errors: list[str]) -> None:
@@ -17,7 +20,7 @@ def require(condition: bool, message: str, errors: list[str]) -> None:
 def main() -> int:
     errors: list[str] = []
 
-    for path in (SKILL_MD, EXAMPLE, AGENT_YAML):
+    for path in (SKILL_MD, EXAMPLE, EXAMPLE_ZH, AGENT_YAML, HERO, README):
         require(path.is_file(), f"missing required file: {path.relative_to(ROOT)}", errors)
 
     if errors:
@@ -25,6 +28,8 @@ def main() -> int:
 
     skill_text = SKILL_MD.read_text(encoding="utf-8")
     example_text = EXAMPLE.read_text(encoding="utf-8")
+    example_zh_text = EXAMPLE_ZH.read_text(encoding="utf-8")
+    readme_text = README.read_text(encoding="utf-8")
 
     require(
         bool(
@@ -62,7 +67,7 @@ def main() -> int:
     for term in contract_terms:
         require(term in skill_text, f"SKILL.md missing contract term: {term}", errors)
 
-    roles = ["反对派", "追问派", "机会派", "外行人", "执行者"]
+    roles = ["Contrarian", "Interrogator", "Opportunist", "Outsider", "Operator"]
     for index, role in enumerate(roles, start=1):
         require(
             f"### {index}. {role}" in example_text,
@@ -72,11 +77,11 @@ def main() -> int:
 
     cross_total = 0
     for index, role in enumerate(roles):
-        start_marker = f"### {role}点评"
+        start_marker = f"### {role} reviews"
         next_marker = (
-            f"### {roles[index + 1]}点评"
+            f"### {roles[index + 1]} reviews"
             if index + 1 < len(roles)
-            else "## 第三轮"
+            else "## Round 3"
         )
         require(start_marker in example_text, f"example missing review: {role}", errors)
         if start_marker not in example_text:
@@ -86,13 +91,28 @@ def main() -> int:
             line
             for line in section.splitlines()
             if line.startswith("|")
-            and "被点评角色" not in line
+            and "Target lens" not in line
             and not re.match(r"^\|[-:| ]+\|$", line)
         ]
         require(len(rows) == 4, f"{role} has {len(rows)} reviews; expected 4", errors)
         cross_total += len(rows)
 
     require(cross_total == 20, f"example has {cross_total} reviews; expected 20", errors)
+    require(
+        "## Round 1" in example_text and "## 第一轮" not in example_text,
+        "canonical example must be English-first",
+        errors,
+    )
+    require(
+        "### 1. 反对派" in example_zh_text and "## 第二轮" in example_zh_text,
+        "Mandarin translation is incomplete",
+        errors,
+    )
+    require(
+        'assets/decision-gauntlet-hero.png' in readme_text,
+        "README does not reference the hero image",
+        errors,
+    )
     return report(errors)
 
 
@@ -105,6 +125,8 @@ def report(errors: list[str]) -> int:
     print("PASS  skill structure")
     print("PASS  output contract")
     print("PASS  five roles and 20 cross-critiques")
+    print("PASS  English-first canonical content")
+    print("PASS  hero asset and Mandarin translation")
     return 0
 
 

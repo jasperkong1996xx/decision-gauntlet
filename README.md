@@ -17,6 +17,8 @@ A portable AI Agent Skill that forces five genuinely different perspectives to r
 
 </div>
 
+<img src="assets/decision-gauntlet-hero.png" alt="A proposal refracted through five review lenses and recombined into one verdict" width="100%">
+
 ---
 
 Most AI review prompts produce one polite answer wearing five different hats.
@@ -94,7 +96,7 @@ The full review includes:
    - Improvements needed
    - Final recommendation
 
-See the [complete worked example](skills/reviewing-reports-with-five-lenses/references/example-review.md).
+See the [complete English worked example](skills/reviewing-reports-with-five-lenses/references/example-review.md) or its [Mandarin translation](skills/reviewing-reports-with-five-lenses/references/example-review.zh-CN.md).
 
 ## Good fits
 

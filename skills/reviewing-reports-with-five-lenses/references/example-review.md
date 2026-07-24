@@ -1,140 +1,140 @@
-# 完整示例：AI 销售预测试点
+# Worked example: AI sales forecast pilot
 
-## 输入
+## Input
 
-计划向 50 名区域销售经理推出为期 6 周的 AI 周度销售预测试点。当前每人每周整理报告约 4 小时，目标降至 1 小时，并把预测误差从 18% 降至 12%。数据每日同步，但约 7% 的记录缺少行业字段。销售副总裁为赞助人；尚未完成隐私评审。
+Launch a six-week AI weekly sales forecast pilot for 50 regional sales managers. Each manager currently spends about four hours a week preparing reports. The goals are to reduce that work to one hour and lower forecast error from 18% to 12%. Data syncs daily, but roughly 7% of records have no industry field. The VP of Sales is the sponsor. A privacy review has not been completed.
 
-## 评审基线
+## Review brief
 
-- `[事实 FACT]` 目标：减少报告工时并降低预测误差。
-- `[事实 FACT]` 决策者：销售副总裁；决定：是否批准 6 周、50 人试点。
-- `[事实 FACT]` 约束：7% 行业字段缺失；隐私评审未完成。
-- `[未知 UNKNOWN]` 经理是否会采用、误差口径、失败退出条件和隐私评审周期。
+- `[FACT]` Objective: reduce reporting time and forecast error.
+- `[FACT]` Decision-maker: VP of Sales. Requested decision: approve a six-week, 50-person pilot.
+- `[FACT]` Constraints: 7% missing industry fields; privacy review incomplete.
+- `[UNKNOWN]` Manager adoption, error definition, exit criteria, and privacy review duration.
 
-## 第一轮
+## Round 1: independent lenses
 
-### 1. 反对派
+### 1. Contrarian
 
-| 失败模式 | 因果链 | 预警 | impact / likelihood / confidence | 最小缓解 |
+| Failure mode | Causal chain | Earliest warning | impact / likelihood / confidence | Smallest mitigation |
 |---|---|---|---|---|
-| 数据缺失导致分群偏差 | 行业字段缺失 → 模型错配 → 经理不信任 | 特定区域误差陡升 | 高 / 中 / 中 | 试点前做分群缺失率和误差基线 |
-| 省时未转化为采用 | 自动报告上线 → 经理仍手工复核 → 工时不降 | 双轨使用率高 | 中 / 高 / 中 | 定义替代旧流程的试点规则 |
-| 隐私审查卡住上线 | 未审查数据用途 → 合规否决 → 试点延期 | 审查问题清单未关闭 | 高 / 中 / 高 | 把隐私批准设为启动门槛 |
+| Missing data creates segment bias | Missing industry field → model mismatch → manager distrust | Error spikes in specific regions | High / Medium / Medium | Establish missingness and error baselines by segment |
+| Time savings never materialize | Automated report launches → managers still verify manually → workload stays high | High dual-process usage | Medium / High / Medium | Define which legacy steps the pilot replaces |
+| Privacy review blocks launch | Data use remains unreviewed → compliance objection → pilot delay | Open privacy questions remain unresolved | High / Medium / High | Make privacy approval a launch gate |
 
-### 2. 追问派
+### 2. Interrogator
 
-| 问题 | 隐藏假设 | 证据状态 | 推翻条件 |
+| Question | Hidden assumption | Evidence status | What would disprove it |
 |---|---|---|---|
-| 18% 与 12% 是否使用同一误差口径？ | 指标可直接比较 | `[未知 UNKNOWN]` | 口径或样本不同 |
-| 为什么是 50 人、6 周？ | 样本足够且周期覆盖波动 | `[未知 UNKNOWN]` | 功效分析或季节性不支持 |
-| 评审为何买单？ | 省时和准确率足以覆盖成本 | `[推断 INFERENCE]` | 无可量化经济价值 |
-| 谁承担错误预测的损失？ | 风险可由经理复核吸收 | `[未知 UNKNOWN]` | 决策自动化且无人工门槛 |
-| 7% 缺失是否集中在关键区域？ | 缺失近似随机 | `[未知 UNKNOWN]` | 缺失集中导致系统性偏差 |
+| Are 18% and 12% calculated with the same error definition? | The metrics are directly comparable | `[UNKNOWN]` | Different formulas, samples, or periods |
+| Why 50 managers and six weeks? | The sample and duration are sufficient | `[UNKNOWN]` | Power or seasonality analysis says otherwise |
+| Why would the reviewer buy in? | Time and accuracy gains exceed cost and risk | `[INFERENCE]` | No measurable economic value |
+| Who bears the cost of a wrong prediction? | Human review can absorb the risk | `[UNKNOWN]` | Decisions become automated without a human gate |
+| Is the 7% missingness concentrated in critical regions? | Missingness is approximately random | `[UNKNOWN]` | Missing records cluster in important segments |
 
-### 3. 机会派
+### 3. Opportunist
 
-| 机会 | 价值机制 | 前置条件 | 最小实验 | 副作用 |
+| Opportunity | Value mechanism | Prerequisite | Cheapest experiment | Downside |
 |---|---|---|---|---|
-| 先聚焦数据完整区域 | 更快证明预测价值 | 至少一个稳定区域 | 10 人双盲对照 2 周 | 外推性较弱 |
-| 把缺失率纳入数据治理 KPI | 试点顺带提升数据资产 | 明确字段负责人 | 每周缺失率看板 | 额外治理成本 |
-| 用置信区间而非单点预测 | 提升经理信任与决策质量 | 模型可校准 | 比较有/无区间的采用率 | 界面更复杂 |
+| Start in data-complete regions | Prove forecasting value faster | At least one stable region | Ten-person, two-week controlled pilot | Weaker generalizability |
+| Turn missingness into a governance KPI | Improve the data asset while piloting AI | Named field owner | Weekly missingness dashboard | Added governance effort |
+| Show prediction ranges, not only point estimates | Improve trust and decision quality | Calibrated model | Compare adoption with and without ranges | More complex interface |
 
-### 4. 外行人
+### 4. Outsider
 
-一句话复述：用 AI 帮销售经理更快、更准地估计未来销售。
+Plain-language restatement: use AI to help sales managers estimate future sales faster and more accurately.
 
-- `[未知 UNKNOWN]` 如果 AI 预测错了，谁负责？
-- 为什么现在的报告要花 4 小时，不能先简化表格？
-- “预测误差”对销售经理来说意味着什么？
-- 50 人为什么足以代表所有经理？
-- 省下的 3 小时会转化成什么业务结果？
+- `[UNKNOWN]` If the AI forecast is wrong, who is accountable?
+- Why does the current report take four hours? Could the form be simplified first?
+- What does "forecast error" mean to a sales manager?
+- Why are 50 managers enough to represent everyone?
+- What business result comes from the three hours saved?
 
-### 5. 执行者
+### 5. Operator
 
-| 优先级 | 动作 | owner | time | deliverable | 依赖 | success |
+| Priority | Action | owner | time | deliverable | Dependency | success |
 |---|---|---|---|---|---|---|
-| P0 | 统一误差指标与基线 | 数据负责人 | T+2 | 指标定义页 | 历史数据 | 评审方签字确认 |
-| P0 | 完成隐私初审 | 隐私负责人 | T+3 | 风险清单与结论 | 数据流图 | 无阻断项或有批准的缓解计划 |
-| P1 | 分析字段缺失分布 | 数据分析师 | T+3 | 区域/行业缺失热图 | 原始数据 | 识别所有高缺失分群 |
-| P1 | 定义试点采用与退出条件 | 试点负责人 | T+5 | 试点章程 | 指标定义 | 有明确 go / stop 阈值 |
+| P0 | Align the error metric and baseline | Data lead | T+2 | One-page metric definition | Historical data | Decision-maker signs off |
+| P0 | Complete initial privacy review | Privacy lead | T+3 | Risk list and decision | Data-flow diagram | No blocker, or approved mitigation plan |
+| P1 | Analyze missing-field distribution | Data analyst | T+3 | Region/industry heat map | Raw data | Every high-missingness segment identified |
+| P1 | Define adoption and exit criteria | Pilot lead | T+5 | Pilot charter | Metric definition | Explicit go / stop thresholds |
 
-## 第二轮
+## Round 2: cross-critiques
 
-### 反对派点评
+### Contrarian reviews
 
-| 被点评角色 | 最强有效观点 | 漏洞或盲点 | 具体提升方式 |
+| Target lens | Strongest valid point | Gap or blind spot | Concrete improvement |
 |---|---|---|---|
-| 追问派 | 揭示误差口径未验证 | 未排序致命假设 | 按“能否启动试点”排序 |
-| 机会派 | 数据完整区域可降低首轮风险 | 可能掩盖总体数据问题 | 同时保留代表性验证 |
-| 外行人 | 责任归属问题直击采用障碍 | 未给早期信号 | 监控人工覆盖率和投诉 |
-| 执行者 | 隐私与指标被放到 P0 | 未含暂停机制 | 在章程加入自动停试条件 |
+| Interrogator | Exposes the unverified error definition | Does not rank fatal assumptions | Order questions by ability to block launch |
+| Opportunist | Data-complete regions reduce first-round risk | Could hide the broader data problem | Preserve a representative validation sample |
+| Outsider | Accountability directly affects adoption | No early warning signal | Monitor override rate and complaints |
+| Operator | Privacy and metrics are P0 | No pause mechanism | Add automatic stop conditions to the charter |
 
-### 追问派点评
+### Interrogator reviews
 
-| 被点评角色 | 最强有效观点 | 漏洞或盲点 | 具体提升方式 |
+| Target lens | Strongest valid point | Gap or blind spot | Concrete improvement |
 |---|---|---|---|
-| 反对派 | 指出缺失可能系统性集中 | likelihood 尚无证据 | 先跑缺失分布分析 |
-| 机会派 | 建议低成本分区实验 | 假设小样本可外推 | 预先定义外推边界 |
-| 外行人 | 质疑为何不先简化旧流程 | 未比较替代方案 | 加入“流程简化”对照组 |
-| 执行者 | 动作具备责任与验收 | T+3 隐私初审是否现实未知 | 先确认审查 SLA |
+| Contrarian | Missingness may be systematically concentrated | Likelihood lacks evidence | Run distribution analysis first |
+| Opportunist | A regional test is inexpensive | Assumes the small sample generalizes | Predefine the boundary of generalization |
+| Outsider | Questions whether the old process should be simplified first | Does not compare alternatives | Add a process-simplification control group |
+| Operator | Actions have owners and acceptance criteria | T+3 privacy timing is unverified | Confirm the review service-level agreement |
 
-### 机会派点评
+### Opportunist reviews
 
-| 被点评角色 | 最强有效观点 | 漏洞或盲点 | 具体提升方式 |
+| Target lens | Strongest valid point | Gap or blind spot | Concrete improvement |
 |---|---|---|---|
-| 反对派 | 双轨使用会吞噬节省工时 | 只视为风险 | 把人工复核数据变成训练反馈 |
-| 追问派 | 追问经济价值 | 未提出扩张条件 | 定义 ROI 达标后的扩围路径 |
-| 外行人 | 省下时间去向很关键 | 只问未设计实验 | 记录节省时间的再分配 |
-| 执行者 | 数据治理动作明确 | 未利用治理成果 | 将缺失率改善纳入试点收益 |
+| Contrarian | Dual processing can erase time savings | Treats it only as a risk | Turn review corrections into training feedback |
+| Interrogator | Tests economic value | Does not define expansion conditions | Add an ROI threshold for scale-up |
+| Outsider | Asks where saved time goes | Does not design a test | Track how managers reallocate saved time |
+| Operator | Data-governance work is concrete | Does not count governance as value | Include missingness reduction in pilot benefits |
 
-### 外行人点评
+### Outsider reviews
 
-| 被点评角色 | 最强有效观点 | 漏洞或盲点 | 具体提升方式 |
+| Target lens | Strongest valid point | Gap or blind spot | Concrete improvement |
 |---|---|---|---|
-| 反对派 | “经理不信任”容易理解 | “分群偏差”术语过重 | 用具体区域例子解释 |
-| 追问派 | 谁承担损失是关键 | “功效分析”听不懂 | 说明需要多少样本才可信 |
-| 机会派 | 先小范围测试符合常识 | 置信区间未解释 | 改为“给出可能范围” |
-| 执行者 | 有人、有时间、有结果 | 不清楚谁拍板 | 增加最终批准者 |
+| Contrarian | Manager distrust is easy to understand | "Segment bias" is still jargon | Explain it with one regional example |
+| Interrogator | Accountability for errors is decisive | "Power analysis" is opaque | Explain how much data makes the result credible |
+| Opportunist | Starting small makes common sense | Prediction ranges are unexplained | Say "show the likely range" |
+| Operator | Every action has a person, time, and result | Final approval owner is unclear | Add the named approving role |
 
-### 执行者点评
+### Operator reviews
 
-| 被点评角色 | 最强有效观点 | 漏洞或盲点 | 具体提升方式 |
+| Target lens | Strongest valid point | Gap or blind spot | Concrete improvement |
 |---|---|---|---|
-| 反对派 | 给出可监控失败信号 | 缓解措施未全部排期 | 转入 P0/P1 任务 |
-| 追问派 | 问题能形成验证清单 | 无负责人 | 每个未知项指定 owner |
-| 机会派 | 最小实验可降低投入 | 实验成功阈值不完整 | 定义采用率和误差门槛 |
-| 外行人 | 问题可用于汇报开场 | 无交付物 | 转成 FAQ 与责任矩阵 |
+| Contrarian | Provides monitorable failure signals | Not every mitigation is scheduled | Convert each into a P0 or P1 task |
+| Interrogator | Questions form a validation backlog | No owner per unknown | Assign an owner to every open assumption |
+| Opportunist | Minimum experiments reduce investment | Success thresholds are incomplete | Define adoption and error gates |
+| Outsider | Questions can sharpen the presentation opening | No deliverable | Turn them into an FAQ and accountability matrix |
 
-## 第三轮：主席合议
+## Round 3: chair verdict
 
-### 1. 最重要的 3 个发现（Top 3 findings）
+### 1. Top 3 findings
 
-| 发现 | 为什么重要 | 证据状态 | 来源角色 |
+| Finding | Why it matters | Evidence status | Source role |
 |---|---|---|---|
-| 指标口径尚未锁定 | 无法判断 18% 到 12% 是否真实改善 | `[未知 UNKNOWN]` | 追问派、执行者 |
-| 数据缺失可能造成系统性偏差 | 会直接损害准确率与信任 | `[推断 INFERENCE]` | 反对派、追问派 |
-| 旧流程是否真正被替代决定省时收益 | 双轨运行可能让 3 小时目标落空 | `[推断 INFERENCE]` | 反对派、外行人 |
+| The error definition is not locked | The claimed 18% to 12% improvement may not be comparable | `[UNKNOWN]` | Interrogator, Operator |
+| Missing data may create systematic bias | It can directly damage accuracy and trust | `[INFERENCE]` | Contrarian, Interrogator |
+| Replacing the old workflow determines the time-saving benefit | Dual processing can erase the three-hour target | `[INFERENCE]` | Contrarian, Outsider |
 
-### 2. 当前最大的风险（Biggest risk）
+### 2. Biggest risk
 
-行业字段缺失集中于关键区域 → 预测偏差 → 经理不采用。impact 高、likelihood 中、confidence 中；最早预警是分群误差与缺失率同步升高。启动前完成缺失热图并设分群停试阈值。
+Missing industry fields cluster in critical regions → forecasts become biased → managers stop using the output. Impact: High. Likelihood: Medium. Confidence: Medium. Earliest warning: segment error rises with missingness. Mitigation: produce a missingness heat map and set segment-level stop thresholds before launch.
 
-### 3. 当前最大的机会（Biggest opportunity）
+### 3. Biggest opportunity
 
-将试点同时变成数据治理实验：先在数据完整区域验证价值，再用缺失率看板改善全局质量。前置条件是字段 owner 明确；最小实验是 10 人、2 周对照。上行空间是形成可复制的数据治理机制，副作用是首轮结果外推受限。
+Use the pilot as a data-governance experiment: prove value first in data-complete regions, then use the missingness dashboard to improve overall quality. Prerequisite: a named field owner. Minimum experiment: ten managers for two weeks. Upside: a reusable governance mechanism. Downside: early results may not generalize.
 
-### 4. 需要改善的地方（Improvements needed）
+### 4. Improvements needed
 
-| 优先级 | 修改项 | 原因 | 可验收标准 |
+| Priority | Change | Why | Acceptance criterion |
 |---|---|---|---|
-| P0 | 锁定误差口径与基线 | 当前核心收益不可比较 | 决策者确认同一数据、周期和公式 |
-| P0 | 完成隐私初审 | 可能直接阻断试点 | 无阻断项或批准缓解计划 |
-| P1 | 加入流程简化对照组 | 证明 AI 而非流程变化创造价值 | AI 组与简化流程组可比较 |
+| P0 | Lock the error definition and baseline | The core benefit is not yet comparable | Decision-maker approves the same data, period, and formula |
+| P0 | Complete the privacy review | It can block the pilot outright | No blocker, or an approved mitigation plan |
+| P1 | Add a process-simplification control group | Separate AI value from workflow change | AI and simplified-process groups can be compared |
 
-### 5. 最终建议（Final recommendation）
+### 5. Final recommendation
 
-有条件批准：仅在指标口径、隐私初审和数据缺失分布三项 P0 门槛关闭后启动小规模试点。
+Conditionally approve the pilot only after the metric definition, initial privacy review, and missing-data distribution analysis pass their P0 gates.
 
-- 理由：目标可量化；主要未知可在低成本试点前关闭；数据治理带来额外价值。
-- 最强保留意见：小范围数据完整区域的成功不等于可全量推广。
-- 接下来 3 个动作：T+2 锁定指标；T+3 完成隐私初审与缺失热图；T+5 签署带 go / stop 阈值的试点章程。
+- Reasons: the goals are measurable; the major unknowns can be closed cheaply; data governance creates additional value.
+- Strongest reservation: success in data-complete regions does not prove full-scale readiness.
+- Next three actions: lock metrics by T+2; complete privacy review and missingness heat map by T+3; sign a pilot charter with go / stop thresholds by T+5.

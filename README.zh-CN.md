@@ -17,6 +17,8 @@
 
 </div>
 
+<img src="assets/decision-gauntlet-hero.png" alt="一个方案经过五种评审视角后汇聚为最终结论" width="100%">
+
 ---
 
 普通的“多角色提示词”常常只会生成五份措辞不同、观点相同的答案。
@@ -94,7 +96,7 @@ cp -R decision-gauntlet/skills/reviewing-reports-with-five-lenses ~/.codex/skill
    - 需要改善的地方
    - 最终建议
 
-查看[完整评审示例](skills/reviewing-reports-with-five-lenses/references/example-review.md)。
+查看[英文完整示例](skills/reviewing-reports-with-five-lenses/references/example-review.md)或[中文翻译](skills/reviewing-reports-with-five-lenses/references/example-review.zh-CN.md)。
 
 ## 适用场景
 
