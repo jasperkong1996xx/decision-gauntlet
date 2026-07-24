@@ -1,0 +1,4 @@
+interface:
+  display_name: "Decision Gauntlet / 决策试炼场"
+  short_description: "Adversarial review for reports, proposals, and decisions"
+  default_prompt: "Use $reviewing-reports-with-five-lenses to stress-test this proposal and return five independent reviews, cross-critiques, and a chair verdict."
